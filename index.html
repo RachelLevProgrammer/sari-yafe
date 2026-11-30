@@ -751,7 +751,7 @@ window.__renderAll=renderAll;window.__getC=()=>C;
 const loadC=()=>Promise.race([fetch('content.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()),new Promise((_,j)=>setTimeout(j,2500))]).catch(()=>JSON.parse($('#defc').textContent));
 loadC().then(renderAll).then(()=>{if(!location.hash)scrollTo(0,0)});
 /* admin loader */
-$('#adm').addEventListener('click',e=>{e.preventDefault();if(window.__openAdmin)return window.__openAdmin();const sc=document.createElement('script');sc.src='admin.js?v=3';document.body.appendChild(sc)});
+$('#adm').addEventListener('click',e=>{e.preventDefault();if(window.__openAdmin)return window.__openAdmin();const sc=document.createElement('script');sc.src='admin.js?v=4';document.body.appendChild(sc)});
 
 const qs=$('#quotes');const qstep=dir=>{const c=qs.querySelector('.q');qs.scrollBy({left:dir*(c.offsetWidth+18),behavior:reduce?'auto':'smooth'})};
 $('#qn').addEventListener('click',()=>qstep(-1));$('#qp').addEventListener('click',()=>qstep(1));

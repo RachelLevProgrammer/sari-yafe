@@ -20,7 +20,7 @@ const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Objec
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const b64=u=>Uint8Array.from(atob(u),c=>c.charCodeAt(0));
 let TOKEN='',S=null,ORIG=null,PF=new Map(),TAB='songs',root,bodyEl,msgEl;
-const gh=async(p,o={})=>{const r=await fetch(API+p,{...o,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json',...(o.headers||{})}});if(!r.ok){let d='';try{d=(await r.json()).message||''}catch(_){}const e=new Error('HTTP '+r.status+(d?' '+d:'')+' @'+p.split('?')[0]);e.status=r.status;throw e}return r.status===204?null:r.json()};
+const gh=async(p,o={})=>{const r=await fetch(API+p,{cache:'no-store',...o,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json',...(o.headers||{})}});if(!r.ok){let d='';try{d=(await r.json()).message||''}catch(_){}const e=new Error('HTTP '+r.status+(d?' '+d:'')+' @'+p.split('?')[0]);e.status=r.status;throw e}return r.status===204?null:r.json()};
 const decrypt=async code=>{const j=await (await fetch('admin.enc.json?'+Date.now(),{cache:'no-store'})).json();
   const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:j.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
