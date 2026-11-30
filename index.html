@@ -669,7 +669,7 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
   "about2": "מה שמייחד אותי הוא הדיוק וגם המהירות. בשיחה אחת אני קולטת את הסגנון ואת המטרה, משלבת פסוקים, ציטוטים והומור במקום הנכון, ומחזירה עבודה מלוטשת, בדרך כלל תוך 24 שעות."
  }
 }</script>
-<script>
+<script>try{history.scrollRestoration='manual'}catch(e){}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -749,9 +749,9 @@ const renderAll=c=>{C=c;
   document.querySelectorAll('[data-k]').forEach(e=>{const v=C.texts&&C.texts[e.dataset.k];if(v!=null&&v!=='')e.textContent=(e.dataset.pre||'')+v})};
 window.__renderAll=renderAll;window.__getC=()=>C;
 const loadC=()=>Promise.race([fetch('content.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()),new Promise((_,j)=>setTimeout(j,2500))]).catch(()=>JSON.parse($('#defc').textContent));
-loadC().then(renderAll);
+loadC().then(renderAll).then(()=>{if(!location.hash)scrollTo(0,0)});
 /* admin loader */
-$('#adm').addEventListener('click',e=>{e.preventDefault();if(window.__openAdmin)return window.__openAdmin();const sc=document.createElement('script');sc.src='admin.js?v=1';document.body.appendChild(sc)});
+$('#adm').addEventListener('click',e=>{e.preventDefault();if(window.__openAdmin)return window.__openAdmin();const sc=document.createElement('script');sc.src='admin.js?v=2';document.body.appendChild(sc)});
 
 const qs=$('#quotes');const qstep=dir=>{const c=qs.querySelector('.q');qs.scrollBy({left:dir*(c.offsetWidth+18),behavior:reduce?'auto':'smooth'})};
 $('#qn').addEventListener('click',()=>qstep(-1));$('#qp').addEventListener('click',()=>qstep(1));

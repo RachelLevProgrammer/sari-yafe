@@ -11,7 +11,7 @@ const css=`.adm{position:fixed;inset:0;z-index:100000;background:#f3f6f9;overflo
 .adm .a-body{padding:18px 22px 80px;max-width:980px;margin:0 auto}.adm .a-row{background:#fff;border:1px solid #e1e7ee;border-radius:16px;padding:14px;margin-bottom:12px;display:grid;gap:8px}
 .adm input,.adm textarea{width:100%;font:16px Assistant,sans-serif;padding:9px 12px;border:1.5px solid #cfd8e1;border-radius:10px;background:#fff;direction:rtl}.adm textarea{min-height:90px;resize:vertical}
 .adm input:focus,.adm textarea:focus{outline:0;border-color:#14B3C4;box-shadow:0 0 0 4px rgba(20,179,196,.2)}.adm label{font-weight:700;font-size:14px;display:block;margin-bottom:3px}
-.adm .a-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.adm .a-grow{flex:1}.adm .a-note{color:#565e69;font-size:14px}.adm .a-msg{padding:12px 16px;border-radius:12px;margin:12px 22px 0;font-weight:700}
+.adm .a-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.adm .a-grow{flex:1}.adm .a-note{color:#565e69;font-size:14px}.adm .a-pop{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.adm .a-popbox{background:#fff;color:#1d1d1b;border-radius:20px;padding:28px 26px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}.adm .a-popbox p{font-weight:700;font-size:18px;line-height:1.5;margin:0 0 18px}.adm .a-popbox.a-pok{border-top:6px solid #14b3c4}.adm .a-popbox.a-perr{border-top:6px solid #ff5f3f}.adm .a-msg{padding:12px 16px;border-radius:12px;margin:12px 22px 0;font-weight:700}
 .adm .a-ok{background:#dff5e8;color:#14683a}.adm .a-err{background:#fde4e0;color:#a3281a}.adm .a-info{background:#e8f8fa;color:#0b5c68}
 .adm .a-login{max-width:380px;margin:12vh auto;background:#fff;padding:28px;border-radius:22px;box-shadow:0 30px 60px -30px rgba(29,29,27,.4);display:grid;gap:14px;text-align:center}
 .adm .a-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:640px){.adm .a-two{grid-template-columns:1fr}}`;
@@ -25,7 +25,9 @@ const decrypt=async code=>{const j=await (await fetch('admin.enc.json?'+Date.now
   const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:j.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},key,b64(j.ct));return new TextDecoder().decode(pt)};
-const msg=(t,c='info')=>{msgEl.className='a-msg a-'+c;msgEl.textContent=t;msgEl.hidden=!t};
+const msg=(t,c='info')=>{const o=document.querySelector('.a-pop');if(o)o.remove();
+  if(t&&(c==='ok'||c==='err')){msgEl.hidden=true;const p=h('div',{class:'a-pop'},h('div',{class:'a-popbox a-p'+c},h('p',{},t),h('button',{class:'pri',onclick:()=>p.remove()},'אישור')));root.append(p);return}
+  msgEl.className='a-msg a-'+c;msgEl.textContent=t;msgEl.hidden=!t};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ext=f=>(f.name.match(/\.([a-z0-9]+)$/i)||[,'bin'])[1].toLowerCase();
 const mediaDur=(file,tag)=>new Promise(res=>{const m=document.createElement(tag);m.preload='metadata';m.muted=true;m.src=URL.createObjectURL(file);m.onloadedmetadata=()=>res({m,d:m.duration});m.onerror=()=>res({m,d:0})});
