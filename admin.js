@@ -20,7 +20,7 @@ const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Objec
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const b64=u=>Uint8Array.from(atob(u),c=>c.charCodeAt(0));
 let TOKEN='',S=null,ORIG=null,PF=new Map(),TAB='songs',root,bodyEl,msgEl;
-const gh=async(p,o={})=>{const r=await fetch(API+p,{...o,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json',...(o.headers||{})}});if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r.status===204?null:r.json()};
+const gh=async(p,o={})=>{const r=await fetch(API+p,{...o,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json',...(o.headers||{})}});if(!r.ok){let d='';try{d=(await r.json()).message||''}catch(_){}const e=new Error('HTTP '+r.status+(d?' '+d:'')+' @'+p.split('?')[0]);e.status=r.status;throw e}return r.status===204?null:r.json()};
 const decrypt=async code=>{const j=await (await fetch('admin.enc.json?'+Date.now(),{cache:'no-store'})).json();
   const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:j.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -66,13 +66,14 @@ async function save(btn){
     const entries=[];let n=0;
     for(const p of keep){msg(`מעלה קבצים (${++n}/${keep.length})...`);const bl=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:await toB64(PF.get(p)),encoding:'base64'})});entries.push({path:p,mode:'100644',type:'blob',sha:bl.sha})}
     entries.push({path:'content.json',mode:'100644',type:'blob',content:JSON.stringify(S,null,1)});
-    for(const p of refs(ORIG))if(!now.has(p)&&p.startsWith('m/')&&p!=='m/mark.jpg')entries.push({path:p,mode:'100644',type:'blob',sha:null});
+    const ex=new Set(((await gh('/git/trees/'+cm.tree.sha+'?recursive=1')).tree||[]).map(x=>x.path));
+    for(const p of refs(ORIG))if(!now.has(p)&&ex.has(p)&&p.startsWith('m/')&&p!=='m/mark.jpg')entries.push({path:p,mode:'100644',type:'blob',sha:null});
     const tr=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:cm.tree.sha,tree:entries})});
     const nc=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:'עדכון תוכן מאזור הניהול',tree:tr.sha,parents:[sha]})});
     await gh('/git/refs/heads/'+BR,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});
     ORIG=JSON.parse(JSON.stringify(S));PF=new Map(PF);keep.forEach(p=>PF.delete(p));
     msg('✔ נשמר! האתר יתעדכן בעוד דקה–שתיים. אחרי זה כדאי לרענן את האתר (Ctrl+Shift+R).','ok');
-  }catch(e){msg(e.status===401||e.status===403?'אין הרשאה לשמור (ההרשאה פגה או לא תקינה). יש לפנות לרחל לב.':e.status===422||e.status===409?'מישהו עדכן את האתר באותו זמן. נא לנסות לשמור שוב.':'השמירה נכשלה. בדקי חיבור לאינטרנט ונסי שוב. ('+(e.message||'')+')','err')}
+  }catch(e){msg(e.status===401||e.status===403?'אין הרשאה לשמור (ההרשאה פגה או לא תקינה). יש לפנות לרחל לב.':'השמירה נכשלה, נסי שוב. אם זה חוזר – צלמי לרחל את ההודעה: ('+(e.message||'')+')','err')}
   btn.disabled=false}
 function editor(){root.replaceChildren();
   const sv=h('button',{class:'pri',onclick:()=>save(sv)},'שמירה ופרסום');
