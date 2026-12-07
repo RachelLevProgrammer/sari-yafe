@@ -505,7 +505,6 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
     <div class="f"><label for="ph">טלפון לחזרה</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></div>
     <a class="btn pri go" id="gm" target="_blank" rel="noopener" href="#">שליחת מייל</a>
     
-    <div id="sent" role="status"></div>
   </form>
 </div></section>
 </main>
@@ -824,7 +823,7 @@ const check=()=>{let ok=true,first=null;F.forEach(([id,,req])=>{const w=$('#'+id
 $('#f').addEventListener('input',e=>{upd();const w=e.target.closest('.f');if(w&&e.target.value.trim())w.classList.remove('bad')});
 upd();
 $('#gm').addEventListener('click',e=>{upd();if(!check()){e.preventDefault();return}
-  const s=$('#sent');s.textContent='נפתח Gmail עם ההזמנה. נשאר ללחוץ "שליחה" שם.';s.classList.add('show')});
+  });
 $('#f').addEventListener('submit',e=>e.preventDefault());
 
 /* scroll ink line */
