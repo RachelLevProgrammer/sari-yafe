@@ -348,6 +348,25 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
 @media(max-width:860px){.how-intro{grid-template-columns:1fr;gap:28px}.hi-b{padding-inline-start:20px}}
 .hero{padding-top:0}
 .herosec.band{padding-top:clamp(14px,2.6vh,26px)}
+/* polished blocks */
+.hi-b{background:#fff;border:1px solid rgba(20,179,196,.2);border-radius:28px;padding:28px clamp(22px,3vw,36px) 24px;box-shadow:0 26px 50px -34px rgba(20,179,196,.65)}
+.hi-b::before{display:none}
+.hi-b .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--teal);margin-bottom:16px;box-shadow:0 0 0 7px rgba(20,179,196,.16)}
+.hi-b .ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hi-b .how2{font-size:clamp(23px,2.3vw,30px)}
+.hi-b .lede{margin:10px 0 0;font-size:18px}
+.hi-b .call{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:11px 16px;border-radius:16px;background:rgba(255,95,63,.09);color:var(--ink);font-weight:700;font-size:16px}
+.hi-b .call svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--coral);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero .newbox.w{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 auto 26px;padding:14px 24px 15px;max-width:560px;background:rgba(255,255,255,.78);border:1px solid rgba(255,95,63,.22);border-radius:22px;box-shadow:0 18px 40px -30px rgba(255,95,63,.7);backdrop-filter:blur(6px)}
+.newbox .nb1{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.newbox .nb1 b{font:700 18px Rubik,sans-serif;color:var(--ink)}
+.newbox .badge{background:var(--coral);color:#fff;font:800 14px Rubik,sans-serif;padding:3px 12px;border-radius:99px;box-shadow:0 0 0 0 rgba(255,95,63,.5);animation:pulseb 2.8s ease-out infinite}
+@keyframes pulseb{0%{box-shadow:0 0 0 0 rgba(255,95,63,.45)}70%,100%{box-shadow:0 0 0 10px rgba(255,95,63,0)}}
+.newbox .nb2{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.newbox .tg{display:inline-block;font:600 15px Rubik,sans-serif;padding:4px 14px;border-radius:99px;background:var(--tealbg);color:#0b7f8c;border:1px solid rgba(20,179,196,.3)}
+.newbox em{font-style:normal;color:var(--mute);font-size:15px;margin-inline-start:4px}
+@media(prefers-reduced-motion:reduce){.newbox .badge{animation:none}}
+@media(max-width:860px){.hero .newbox.w{padding:12px 16px}.newbox .nb1 b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -366,9 +385,9 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
       <span class="line1"><span class="slot w" style="--i:1" id="slot"><span class="rail" id="rail"><b>המנון</b><b>תסריט</b><b>מחזמר</b><b>תכנית</b><b>ספוקן וורד</b><b>פאנל</b><b>קופירייטינג</b></span></span><span class="w" style="--i:2">?</span></span>
       <span class="sub"><span class="w" style="--i:4">יותר</span> <span class="w" style="--i:5">מאלף</span> <span class="w" style="--i:6">מילים.</span> <span class="w tl" style="--i:8">מילה</span> <span class="w tl" style="--i:9">שלי.</span></span>
     </h1>
-    <p class="lede w" data-k="heroLede" style="--i:11">כתיבת תוכן לסמינרים, הפקות, בתי ספר ועסקים.
-חדש!!! מאגר תכנים מלוטשים ברמת על ובהפקה מושלמת – שירים/טקסטים/תסריטים/מחזות בכל נושא שתבחרי:)</p>
-    <div class="cta-row w" style="--i:12"><a class="btn pri" href="#order">להזמנת כתיבה <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a><a class="btn sec" href="#work">להתרשמות מתוכן להשכרה</a></div>
+    <p class="lede w" data-k="heroLede" style="--i:11">כתיבת תוכן לסמינרים, הפקות, בתי ספר ועסקים.</p>
+    <div class="newbox w" style="--i:12"><div class="nb1"><span class="badge">חדש!!!</span><b>מאגר תכנים מלוטשים ברמת על ובהפקה מושלמת</b></div><div class="nb2"><span class="tg">שירים</span><span class="tg">טקסטים</span><span class="tg">תסריטים</span><span class="tg">מחזות</span><em>בכל נושא שתבחרי :)</em></div></div>
+    <div class="cta-row w" style="--i:13"><a class="btn pri" href="#order">להזמנת כתיבה <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a><a class="btn sec" href="#work">להתרשמות מתוכן להשכרה</a></div>
   </div>
 </div></section>
 
@@ -382,8 +401,12 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
   <div class="how-intro">
   <div class="hi-a"><h2>הרוגע שלך, מילה שלי.</h2>
   <p class="lede" style="margin-top:14px">רק שתי דקות, ואת יכולה לסמן וי ענק, וללכת לישון בראש שקט, ובעיקר רגוע... יודעת שתוך יום-יומיים נוחת אצלך במייל טקסט מושלם, מלוטש, יושב בול על המנגינה ומדבר בעד עצמו. יותר מאלף מילים, כבר אמרנו?</p></div>
-  <div class="hi-b"><h3 class="how2">נכנסת. ממלאה. ובראש שקט: זה מוכן.</h3>
-  <p class="lede" style="margin-top:10px">רק למלא טופס קצר אחד, והעבודה כבר בדרך.<br>רוצה לדייק משהו? בכיף גם תתקשרי :)</p></div>
+  <div class="hi-b">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <h3 class="how2">נכנסת. ממלאה. ובראש שקט: זה מוכן.</h3>
+    <p class="lede">רק למלא טופס קצר אחד, והעבודה כבר בדרך.</p>
+    <p class="call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.3a11 11 0 005.2 5.2l1.3-2 4 1.4v3a2 2 0 01-2.2 2A15.5 15.5 0 014.6 5.7a2 2 0 012-2.2z"/></svg><span>רוצה לדייק משהו? בכיף גם תתקשרי :)</span></p>
+  </div>
   </div>
   <div class="steps" id="steps"></div>
 </div></section>
@@ -677,7 +700,7 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
   }
  ],
  "texts": {
-  "heroLede": "כתיבת תוכן לסמינרים, הפקות, בתי ספר ועסקים.\nחדש!!! מאגר תכנים מלוטשים ברמת על ובהפקה מושלמת – שירים/טקסטים/תסריטים/מחזות בכל נושא שתבחרי:)",
+  "heroLede": "כתיבת תוכן לסמינרים, הפקות, בתי ספר ועסקים.",
   "worksIntro": "חומרי ליגה מלוטשים להשכרה. מבחר מתוך עבודות שכבר עלו על הבמה.",
   "note": "שימי לב - שירת נשים",
   "about1": "אני כותבת ומפיקה תוכן, עם ניסיון רב בכל סוגי הכתיבה: שירים והמנונים, מחזמרים, ספוקן, סיפורים, תסריטים ותכניות שלמות, לסמינרים, לבתי ספר ולמוסדות.",
