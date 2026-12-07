@@ -498,7 +498,7 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
       <div class="path"><span>1</span><div><h3>יודעת מה צריך</h3><p>ממלאים את הטופס, והפרטים נכנסים למייל מסודר.</p></div></div>
       <div class="path"><span>2</span><div><h3>מעדיפה סתם לכתוב</h3><p>כפתור אחד שפותח מייל ריק אליי.</p><a class="btn sec" id="plain" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=sl4165399@gmail.com">כתיבת מייל לשרי</a></div></div>
     </div>
-    <div class="closer"><img src="m/mark.jpg" alt="" draggable="false"><div><b>נהיה בקשר.</b><span>תישני רגוע...</span></div></div>
+    
   </div>
   <form id="f" novalidate>
     <div class="fh"><h3>טופס הזמנה</h3><small>* שדה חובה</small></div>
@@ -832,7 +832,7 @@ qs.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')qstep(-1);if(e.key==='A
 /* order form */
 const F=[['nm','שם הרכזת',1],['org','שם המוסד',1],['mel','מנגינה',0],['cnt','תוכן השיר',1],['goal','יעד',0],['ph','טלפון לחזרה',0]];
 const val=id=>$('#'+id).value.trim();
-const body=()=>'שלום שרי,\nאשמח להזמין כתיבה:\n\n'+F.map(([id,l])=>`${l}: ${val(id)||'-'}`).join('\n')+'\n\nיש לצרף קובץ של השיר המקורי.';
+const body=()=>'שלום שרי,\nאשמח להזמין כתיבה:\n\n'+F.map(([id,l])=>`${l}: ${val(id)||'-'}`).join('\n')+'\n\nיש לצרף קובץ של השיר המקורי.\n\nנהיה בקשר. תישני רגוע...';
 const subj=()=>`הזמנת כתיבה – ${val('org')||'מוסד'}${val('nm')?' ('+val('nm')+')':''}`;
 const upd=()=>{$('#gm').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${encodeURIComponent(subj())}&body=${encodeURIComponent(body())}`};
 const check=()=>{let ok=true,first=null;F.forEach(([id,,req])=>{const w=$('#'+id).closest('.f');const bad=req&&!val(id);w.classList.toggle('bad',bad);if(bad){ok=false;first=first||$('#'+id)}});if(first)first.focus();return ok};
