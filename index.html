@@ -339,6 +339,15 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
 .frame:hover{transform:scale(1.025)}
 .frame:hover::before{opacity:1;transform:none}
 #about h2::after{background:var(--coral);height:5px}
+/* how intro split + hero higher */
+.how-intro{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,72px);align-items:start;margin-bottom:8px}
+.hi-b{position:relative;padding-inline-start:clamp(24px,3vw,44px)}
+.hi-b::before{content:"";position:absolute;inset-block:6px;inset-inline-start:0;width:4px;border-radius:4px;background:linear-gradient(var(--coral),var(--teal))}
+.how .how2{margin-top:0;font-size:clamp(24px,2.6vw,32px)}
+.hi-a h2{font-size:clamp(30px,3.6vw,44px)}
+@media(max-width:860px){.how-intro{grid-template-columns:1fr;gap:28px}.hi-b{padding-inline-start:20px}}
+.hero{padding-top:0}
+.herosec.band{padding-top:clamp(14px,2.6vh,26px)}
 </style>
 </head>
 <body>
@@ -370,10 +379,12 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
 </div></section>
 
 <section class="band how" id="how"><div class="wrap">
-  <h2>הרוגע שלך, מילה שלי.</h2>
-  <p class="lede" style="margin-top:14px">רק שתי דקות, ואת יכולה לסמן וי ענק, וללכת לישון בראש שקט, ובעיקר רגוע... יודעת שתוך יום-יומיים נוחת אצלך במייל טקסט מושלם, מלוטש, יושב בול על המנגינה ומדבר בעד עצמו. יותר מאלף מילים, כבר אמרנו?</p>
-  <h3 class="how2">נכנסת. ממלאה. ובראש שקט: זה מוכן.</h3>
-  <p class="lede" style="margin-top:10px">רק למלא טופס קצר אחד, והעבודה כבר בדרך.<br>רוצה לדייק משהו? בכיף גם תתקשרי :)</p>
+  <div class="how-intro">
+  <div class="hi-a"><h2>הרוגע שלך, מילה שלי.</h2>
+  <p class="lede" style="margin-top:14px">רק שתי דקות, ואת יכולה לסמן וי ענק, וללכת לישון בראש שקט, ובעיקר רגוע... יודעת שתוך יום-יומיים נוחת אצלך במייל טקסט מושלם, מלוטש, יושב בול על המנגינה ומדבר בעד עצמו. יותר מאלף מילים, כבר אמרנו?</p></div>
+  <div class="hi-b"><h3 class="how2">נכנסת. ממלאה. ובראש שקט: זה מוכן.</h3>
+  <p class="lede" style="margin-top:10px">רק למלא טופס קצר אחד, והעבודה כבר בדרך.<br>רוצה לדייק משהו? בכיף גם תתקשרי :)</p></div>
+  </div>
   <div class="steps" id="steps"></div>
 </div></section>
 
