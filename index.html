@@ -479,7 +479,7 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
   <div>
     <h2>קצת עלי</h2>
     <p class="lede" data-k="about1" style="margin-top:18px">אני כותבת ומפיקה תוכן, עם ניסיון רב בכל סוגי הכתיבה: שירים והמנונים, מחזמרים, ספוקן, סיפורים, תסריטים ותכניות שלמות, לסמינרים, לבתי ספר ולמוסדות.</p>
-    <p class="lede" data-k="about2">מה שמייחד אותי הוא הדיוק וגם המהירות. בשיחה אחת אני קולטת את הסגנון ואת המטרה, משלבת פסוקים, ציטוטים והומור במקום הנכון, ומחזירה עבודה מלוטשת, בדרך כלל תוך 24 שעות.</p>
+    <p class="lede" data-k="about2">מה שמייחד אותי הוא הדיוק וגם המהירות. בשיחה אחת אני קולטת את הסגנון ואת המטרה, משלבת פסוקים, ציטוטים והומור במקום הנכון, מחזירה עבודה מלוטשת, בדרך כלל תוך 24 שעות.</p>
     
   </div>
 </div></section>
@@ -506,10 +506,13 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
       <div class="f"><label for="nm">שם הרכזת<em>*</em></label><input id="nm" autocomplete="name"><span class="err">נא למלא שם</span></div>
       <div class="f"><label for="org">שם המוסד<em>*</em></label><input id="org" autocomplete="organization"><span class="err">נא למלא את שם המוסד</span></div>
       <div class="f"><label for="mel">מנגינה</label><input id="mel" placeholder="שם השיר או קישור"></div>
-      <div class="f"><label for="goal">יעד</label><input id="goal" placeholder="סיום שנה, מסיבת חנוכה..."></div>
+      <div class="f"><label for="goal">יעד</label><input id="goal" placeholder="המנון, נושא שנתי"></div>
     </div>
     <div class="f"><label for="cnt">תוכן השיר<em>*</em></label><textarea id="cnt" placeholder="על מה השיר, מסרים, שמות, פסוקים, משפטים שחשוב שיופיעו..."></textarea><span class="err">כמה מילים על התוכן יעזרו לי מאוד</span></div>
-    <div class="f"><label for="ph">טלפון לחזרה</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></div>
+    <div class="grid2">
+      <div class="f"><label for="dl">דד ליין</label><input id="dl" placeholder="למתי צריכה?"></div>
+      <div class="f"><label for="ph">טלפון לחזרה</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></div>
+    </div>
     <a class="btn pri go" id="gm" target="_blank" rel="noopener" href="#">שליחת מייל</a>
     
   </form>
@@ -730,7 +733,7 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
   "worksIntro": "חומרי ליגה מלוטשים להשכרה. מבחר מתוך עבודות שכבר עלו על הבמה.",
   "note": "שימי לב - שירת נשים",
   "about1": "אני כותבת ומפיקה תוכן, עם ניסיון רב בכל סוגי הכתיבה: שירים והמנונים, מחזמרים, ספוקן, סיפורים, תסריטים ותכניות שלמות, לסמינרים, לבתי ספר ולמוסדות.",
-  "about2": "מה שמייחד אותי הוא הדיוק וגם המהירות. בשיחה אחת אני קולטת את הסגנון ואת המטרה, משלבת פסוקים, ציטוטים והומור במקום הנכון, ומחזירה עבודה מלוטשת, בדרך כלל תוך 24 שעות."
+  "about2": "מה שמייחד אותי הוא הדיוק וגם המהירות. בשיחה אחת אני קולטת את הסגנון ואת המטרה, משלבת פסוקים, ציטוטים והומור במקום הנכון, מחזירה עבודה מלוטשת, בדרך כלל תוך 24 שעות."
  }
 }</script>
 <script>try{history.scrollRestoration='manual'}catch(e){}
@@ -758,7 +761,7 @@ const svc=[['ש','שירים והמנונים','שיר פטריוטי, המנו�
 $('#svc').innerHTML=svc.map(([i,t,p],n)=>`<article${n===0?' class="feat"':''}><h3>${t}</h3><p>${p}</p></article>`).join('');
 
 /* steps */
-const st=[['1','שולחות פרטים','טופס קצר אחד: מוסד, מנגינה, תוכן ויעד.'],['2','נכנס ללו"ז','מקבלת ממני מייל אישור שהעבודה נכנסה.'],['3','כותבת ומלטשת','מילה-מילה, מותאם למסר, למנגינה ולרוח שנושבת ביניהן...'],['4','מוכן אצלך','בהתאם לדד ליין שסיכמנו, ותיקונים? בשמחה אם צריך:)']];
+const st=[['1','שולחת פרטים','טופס קצר אחד: מוסד, מנגינה, תוכן ויעד.'],['2','נכנס ללו"ז','מקבלת ממני מייל אישור שהעבודה נכנסה.'],['3','כותבת ומלטשת','מילה-מילה, מותאם למסר, למנגינה ולרוח שנושבת ביניהן...'],['4','מוכן אצלך','בהתאם לדד ליין שסיכמנו, ותיקונים? בשמחה אם צריך:)']];
 $('#steps').innerHTML=st.map(([t,h,p])=>`<div class="step"><span class="t">${t}</span><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
 
 /* tabs */
@@ -830,9 +833,9 @@ $('#qn').addEventListener('click',()=>qstep(-1));$('#qp').addEventListener('clic
 qs.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')qstep(-1);if(e.key==='ArrowRight')qstep(1)});
 
 /* order form */
-const F=[['nm','שם הרכזת',1],['org','שם המוסד',1],['mel','מנגינה',0],['cnt','תוכן השיר',1],['goal','יעד',0],['ph','טלפון לחזרה',0]];
+const F=[['nm','שם הרכזת',1],['org','שם המוסד',1],['mel','מנגינה',0],['cnt','תוכן השיר',1],['goal','יעד',0],['dl','דד ליין',0],['ph','טלפון לחזרה',0]];
 const val=id=>$('#'+id).value.trim();
-const body=()=>'שלום שרי,\nאשמח להזמין כתיבה:\n\n'+F.map(([id,l])=>`${l}: ${val(id)||'-'}`).join('\n')+'\n\nיש לצרף קובץ של השיר המקורי.\n\nנהיה בקשר. תישני רגוע...';
+const body=()=>'שלום שרי,\nאשמח להזמין כתיבה:\n\n'+F.map(([id,l])=>`${l}: ${val(id)||'-'}`).join('\n')+'\n\nיש לצרף קובץ של השיר המקורי.\n\nנהיה בקשר.';
 const subj=()=>`הזמנת כתיבה – ${val('org')||'מוסד'}${val('nm')?' ('+val('nm')+')':''}`;
 const upd=()=>{$('#gm').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${encodeURIComponent(subj())}&body=${encodeURIComponent(body())}`};
 const check=()=>{let ok=true,first=null;F.forEach(([id,,req])=>{const w=$('#'+id).closest('.f');const bad=req&&!val(id);w.classList.toggle('bad',bad);if(bad){ok=false;first=first||$('#'+id)}});if(first)first.focus();return ok};
