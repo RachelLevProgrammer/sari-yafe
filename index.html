@@ -367,6 +367,25 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
 .newbox em{font-style:normal;color:var(--mute);font-size:15px;margin-inline-start:4px}
 @media(prefers-reduced-motion:reduce){.newbox .badge{animation:none}}
 @media(max-width:860px){.hero .newbox.w{padding:12px 16px}.newbox .nb1 b{font-size:16px}}
+/* ===== design review pass ===== */
+::selection{background:rgba(255,95,63,.22)}
+/* services: no orphan, featured first card */
+@media(min-width:901px){.svc article.feat{grid-column:span 2;display:flex;flex-direction:column;justify-content:center}.svc article.feat h3{font-size:26px}.svc article.feat p{font-size:18px;max-width:46ch}}
+/* section headings: short accent bar */
+.services-h,#services h2,#how .hi-a h2,#work h2,#love h2,#order h2{position:relative;padding-bottom:18px}
+#services h2::after,#how .hi-a h2::after,#work h2::after,#love h2::after,#order h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:56px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--coral),var(--teal))}
+/* women's-singing note as a quiet pill */
+.wnote{display:inline-flex!important;align-items:center;gap:8px;margin:14px 0 0!important;padding:6px 14px;border-radius:99px;background:rgba(20,179,196,.1);border:1px solid rgba(20,179,196,.28);font-size:14px!important;font-weight:700;color:var(--ink)}
+/* about: roomier copy */
+#about .lede{font-size:20px;line-height:1.75}
+/* order: sticky left column + closing card */
+@media(min-width:861px){.order>div:first-child{position:sticky;top:96px}}
+.closer{display:flex;align-items:center;gap:16px;margin-top:18px;padding:18px 22px;border-radius:22px;background:#1D1D1B;color:#fff;box-shadow:0 24px 50px -30px rgba(29,29,27,.7)}
+.closer img{width:56px;height:56px;border-radius:16px;background:#fff;object-fit:contain;padding:4px;flex:none}
+.closer b{display:block;font:800 20px Rubik,sans-serif}
+.closer span{color:#ffb3a3;font-weight:700}
+/* mobile refinements */
+@media(max-width:760px){.frame{max-width:200px}.tabs button{min-height:42px;padding:0 16px;font-size:15px}.tabs{gap:8px}#about .lede{font-size:18px}}
 </style>
 </head>
 <body>
@@ -414,7 +433,7 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
 <section class="band" id="work"><div class="wrap">
   <h2>מאגר תוכן ברף אחר</h2>
   <p class="lede" data-k="worksIntro" style="margin-top:14px">חומרי ליגה מלוטשים להשכרה. מבחר מתוך עבודות שכבר עלו על הבמה.</p>
-  <p data-k="note" data-pre="* " style="margin:8px 0 0;font-size:14px;font-weight:700;color:var(--ink)">* שימי לב - שירת נשים</p>
+  <p class="wnote" data-k="note" data-pre="* ">* שימי לב - שירת נשים</p>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-p="pv">וידאו ומחזמרים</button>
     <button role="tab" aria-selected="false" data-p="pa">שירים והמנונים להשכרה</button>
@@ -471,7 +490,7 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
       <div class="path"><span>1</span><div><h3>יודעת מה צריך</h3><p>ממלאים את הטופס, והפרטים נכנסים למייל מסודר.</p></div></div>
       <div class="path"><span>2</span><div><h3>מעדיפה סתם לכתוב</h3><p>כפתור אחד שפותח מייל ריק אליי.</p><a class="btn sec" id="plain" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=sl4165399@gmail.com">כתיבת מייל לשרי</a></div></div>
     </div>
-    
+    <div class="closer"><img src="m/mark.jpg" alt="" draggable="false"><div><b>נהיה בקשר.</b><span>תישני רגוע...</span></div></div>
   </div>
   <form id="f" novalidate>
     <div class="fh"><h3>טופס הזמנה</h3><small>* שדה חובה</small></div>
@@ -729,7 +748,7 @@ const svc=[['ש','שירים והמנונים','שיר פטריוטי, המנו�
 ['ס','ספוקן וורד וטקסטים','אומנות השירה המדוברת, במיטבה. שנון, קולע, חד. טקסטים משובחים לכל מטרה.'],
 ['פ','פאנלים ותסריטים','תסריט, מלל למסך ושאלות למנחה. את מקבלת תסריט שלם או תכנית שלמה, מוכנה להפקה.'],
 ['ס','סיפורת ומאמרים','סיפורים, קטעי שיח ומאמרים שיקפיצו לך כל תוכן שאת מגישה, לרף אחר.']];
-$('#svc').innerHTML=svc.map(([i,t,p])=>`<article><h3>${t}</h3><p>${p}</p></article>`).join('');
+$('#svc').innerHTML=svc.map(([i,t,p],n)=>`<article${n===0?' class="feat"':''}><h3>${t}</h3><p>${p}</p></article>`).join('');
 
 /* steps */
 const st=[['1','שולחות פרטים','טופס קצר אחד: מוסד, מנגינה, תוכן ויעד.'],['2','נכנס ללו"ז','מקבלת ממני מייל אישור שהעבודה נכנסה.'],['3','כותבת ומלטשת','מילה-מילה, מותאם למסר, למנגינה ולרוח שנושבת ביניהן...'],['4','מוכן אצלך','בהתאם לדד ליין שסיכמנו, ותיקונים? בשמחה אם צריך:)']];
