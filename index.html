@@ -380,10 +380,11 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
 #about .lede{font-size:20px;line-height:1.75}
 /* order: sticky left column + closing card */
 @media(min-width:861px){.order>div:first-child{position:sticky;top:96px}}
-.closer{display:flex;align-items:center;gap:16px;margin-top:18px;padding:18px 22px;border-radius:22px;background:#1D1D1B;color:#fff;box-shadow:0 24px 50px -30px rgba(29,29,27,.7)}
-.closer img{width:56px;height:56px;border-radius:16px;background:#fff;object-fit:contain;padding:4px;flex:none}
-.closer b{display:block;font:800 20px Rubik,sans-serif}
-.closer span{color:#ffb3a3;font-weight:700}
+.closer{display:flex;align-items:center;gap:16px;margin-top:18px;padding:18px 22px;border-radius:22px;background:var(--tealbg);border:1px solid rgba(20,179,196,.28);box-shadow:0 22px 44px -32px rgba(20,179,196,.7)}
+.closer img{width:56px;height:56px;border-radius:16px;background:#fff;object-fit:contain;padding:4px;flex:none;box-shadow:0 8px 20px -12px rgba(0,0,0,.35)}
+.closer b{display:block;font:800 20px Rubik,sans-serif;color:var(--ink)}
+.closer span{color:var(--coral);font-weight:700}
+.lede,#services .lede{text-wrap:balance}
 /* mobile refinements */
 @media(max-width:760px){.frame{max-width:200px}.tabs button{min-height:42px;padding:0 16px;font-size:15px}.tabs{gap:8px}#about .lede{font-size:18px}}
 </style>
