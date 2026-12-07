@@ -284,7 +284,7 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
 .hero .cta-row{justify-content:center}
 .w{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);animation:rise .95s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s + .25s)}
 .hero .lede.w,.hero .cta-row.w,.hero .kicker.w{display:flex}
-.hero .lede.w{display:block}
+.hero .lede.w{display:block;white-space:pre-line}
 @keyframes rise{to{opacity:1;transform:none}}
 .slot{position:relative;height:1.2em;overflow:hidden;vertical-align:bottom;color:var(--coral);transition:width .65s cubic-bezier(.7,0,.2,1)}
 .rail{display:block;transition:transform .75s cubic-bezier(.7,0,.2,1)}
@@ -328,6 +328,7 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
 @media(prefers-reduced-motion:reduce){#about h2::after{transform:none;transition:none}}
 
 /* steps as cards + white credit */
+.how .how2{font:800 clamp(24px,3vw,34px)/1.2 Rubik,sans-serif;margin-top:40px}
 .foot .credit p,.foot .credit b,.foot .credit a{color:#fff}
 .foot .credit a{text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px}
 /* ===== clean pass ===== */
@@ -343,7 +344,7 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
 <body>
 <header><div class="wrap">
   <a class="brand" href="#top" aria-label="שרי יפה"><span class="tile"><img src="m/mark.jpg" alt="שרי יפה" draggable="false"></span></a>
-  <nav aria-label="ניווט"><a href="#services">מה אני כותבת</a><a href="#how">איך זה עובד</a><a href="#work">עבודות</a><a href="#about">עלי</a><a href="#love">ממליצות</a></nav>
+  <nav aria-label="ניווט"><a href="#services">מילה שלי</a><a href="#how">איך זה עובד</a><a href="#work">עבודות</a><a href="#about">עלי</a><a href="#love">ממליצות</a></nav>
   <a class="btn pri" href="#order">להזמנת כתיבה</a>
 </div><i id="ink"></i></header>
 
@@ -351,42 +352,45 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
 <section class="band herosec"><div class="wrap hero">
   <div>
     <span class="tile mark w" style="--i:-2"><img src="m/mark.jpg" alt="שרי יפה" draggable="false"></span>
-    <div class="kicker w" style="--i:-1">כתיבה ותוכן לסמינרים, בתי ספר ומוסדות</div>
-    <h1 aria-label="צריכה המנון? יותר מאלף מילים. מילה שלי.">
-      <span class="line1"><span class="w" style="--i:0">צריכה</span> <span class="slot w" style="--i:1" id="slot"><span class="rail" id="rail"><b>המנון</b><b>שיר לסיום</b><b>מחזמר</b><b>ספוקן</b><b>פאנל</b><b>תכנית</b></span></span><span class="w" style="--i:2">?</span></span>
+    <div class="kicker w" style="--i:-1">מסע של אלף מילים - מתחיל כאן.</div>
+    <h1 aria-label="המנון? יותר מאלף מילים. מילה שלי.">
+      <span class="line1"><span class="slot w" style="--i:1" id="slot"><span class="rail" id="rail"><b>המנון</b><b>תסריט</b><b>מחזמר</b><b>תכנית</b><b>ספוקן וורד</b><b>פאנל</b><b>קופירייטינג</b></span></span><span class="w" style="--i:2">?</span></span>
       <span class="sub"><span class="w" style="--i:4">יותר</span> <span class="w" style="--i:5">מאלף</span> <span class="w" style="--i:6">מילים.</span> <span class="w tl" style="--i:8">מילה</span> <span class="w tl" style="--i:9">שלי.</span></span>
     </h1>
-    <p class="lede w" data-k="heroLede" style="--i:11">שירים, המנונים, מחזמרים, ספוקן ותכניות שלמות. כתוב במיוחד בשבילכן, מדויק למסר ולמנגינה ומלוטש עד הסוף.</p>
-    <div class="cta-row w" style="--i:12"><a class="btn pri" href="#order">להזמנת כתיבה <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a><a class="btn sec" href="#work">להתרשמות מעבודות</a></div>
+    <p class="lede w" data-k="heroLede" style="--i:11">כתיבת תוכן לסמינרים, הפקות, בתי ספר ועסקים.
+חדש!!! מאגר תכנים מלוטשים ברמת על ובהפקה מושלמת – שירים/טקסטים/תסריטים/מחזות בכל נושא שתבחרי:)</p>
+    <div class="cta-row w" style="--i:12"><a class="btn pri" href="#order">להזמנת כתיבה <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a><a class="btn sec" href="#work">להתרשמות מתוכן להשכרה</a></div>
   </div>
 </div></section>
 
 <section class="band" id="services"><div class="wrap">
-  <h2>מה אני כותבת</h2>
-  <p class="lede" style="margin-top:14px">כל סוגי הכתיבה למוסד, לכיתה ולבמה. אתן מספרות במה מדובר, ואני מחזירה טקסט שעובד: נשמע טוב, נכנס למנגינה ונוגע.</p>
+  <h2>אז מה אני כותבת?</h2>
+  <p class="lede" style="margin-top:14px">כל סוגי הכתיבה לסמינרים, הפקות, בתי ספר ועסקים. כתיבה מלוטשת ונוגעת, שפשוט עובדת:)</p>
   <div class="svc" id="svc"></div>
 </div></section>
 
 <section class="band how" id="how"><div class="wrap">
-  <h2>נכנסים, ממלאים, ובראש שקט: זה מוכן.</h2>
-  <p class="lede" style="margin-top:14px">בלי שיחות ארוכות ובלי לרדוף. ממלאות טופס קצר אחד, והעבודה כבר בדרך.</p>
+  <h2>הרוגע שלך, מילה שלי.</h2>
+  <p class="lede" style="margin-top:14px">רק שתי דקות, ואת יכולה לסמן וי ענק, וללכת לישון בראש שקט, ובעיקר רגוע... יודעת שתוך יום-יומיים נוחת אצלך במייל טקסט מושלם, מלוטש, יושב בול על המנגינה ומדבר בעד עצמו. יותר מאלף מילים, כבר אמרנו?</p>
+  <h3 class="how2">נכנסת. ממלאה. ובראש שקט: זה מוכן.</h3>
+  <p class="lede" style="margin-top:10px">רק למלא טופס קצר אחד, והעבודה כבר בדרך.<br>רוצה לדייק משהו? בכיף גם תתקשרי :)</p>
   <div class="steps" id="steps"></div>
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
-  <h2>להתרשם מקרוב</h2>
-  <p class="lede" data-k="worksIntro" style="margin-top:14px">מבחר מתוך עבודות שכבר עלו על הבמה. אפשר לצפות, לשמוע ולקרוא.</p>
+  <h2>מאגר תוכן ברף אחר</h2>
+  <p class="lede" data-k="worksIntro" style="margin-top:14px">חומרי ליגה מלוטשים להשכרה. מבחר מתוך עבודות שכבר עלו על הבמה.</p>
   <p data-k="note" data-pre="* " style="margin:8px 0 0;font-size:14px;font-weight:700;color:var(--ink)">* שימי לב - שירת נשים</p>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-p="pv">וידאו ומחזמרים</button>
-    <button role="tab" aria-selected="false" data-p="pa">שירים לשמיעה</button>
+    <button role="tab" aria-selected="false" data-p="pa">שירים והמנונים להשכרה</button>
     <button role="tab" aria-selected="false" data-p="pb">שירי בת מצווה</button>
-    <button role="tab" aria-selected="false" data-p="pd">כתיבה לקריאה</button>
+    <button role="tab" aria-selected="false" data-p="pd">טקסטים</button>
     <button role="tab" aria-selected="false" data-p="all">הכל</button>
   </div>
   <p class="note">כל העבודות מוצגות לצפייה והאזנה בלבד, ללא הורדה. כל הזכויות שמורות לשרי יפה.</p>
   <div class="pane" id="pv"><h3 class="ph">וידאו ומחזמרים</h3><div class="vids" id="vids"></div></div>
-  <div class="pane" id="pa" hidden><h3 class="ph">שירים לשמיעה</h3>
+  <div class="pane" id="pa" hidden><h3 class="ph">שירים והמנונים להשכרה</h3>
     <div class="player" id="player">
       <div class="now"><button class="big-play" id="bp" aria-label="ניגון"></button>
         <div><h3><span id="nt">בחרי שיר מהרשימה</span><span class="eq"><b></b><b></b><b></b></span></h3>
@@ -406,7 +410,7 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
       <audio id="aub" preload="none" controlslist="nodownload"></audio>
     </div>
   </div>
-  <div class="pane" id="pd" hidden><h3 class="ph">כתיבה לקריאה</h3><div class="docs" id="docs"></div></div>
+  <div class="pane" id="pd" hidden><h3 class="ph">טקסטים</h3><div class="docs" id="docs"></div></div>
 </div></section>
 
 <section class="band" id="about" style="background:var(--bg2)"><div class="wrap about">
@@ -420,7 +424,7 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
 </div></section>
 
 <section class="band quotes-band" id="love"><div class="wrap">
-  <div class="qhead"><div><h2>מה אומרות הרכזות</h2><p class="lede" style="margin-top:12px">מכתבים אמיתיים שהגיעו לתיבת המייל.</p></div>
+  <div class="qhead"><div><h2>ממליצות</h2><p class="lede" style="margin-top:12px">הצצה לתיבת המייל שלי:)</p></div>
   <div class="arrows"><button id="qn" aria-label="הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="qp" aria-label="הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div></div>
   <div class="quotes" id="quotes" tabindex="0"></div>
 </div></section>
@@ -430,8 +434,8 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
     <h2>מה כותבים הפעם?</h2>
     
     <div class="paths">
-      <div class="path"><span>1</span><div><h3>יודעות מה צריך</h3><p>ממלאים את הטופס, והפרטים נכנסים למייל מסודר.</p></div></div>
-      <div class="path"><span>2</span><div><h3>מעדיפות סתם לכתוב</h3><p>כפתור אחד שפותח מייל ריק אליי.</p><a class="btn sec" id="plain" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=sl4165399@gmail.com">כתיבת מייל לשרי</a></div></div>
+      <div class="path"><span>1</span><div><h3>יודעת מה צריך</h3><p>ממלאים את הטופס, והפרטים נכנסים למייל מסודר.</p></div></div>
+      <div class="path"><span>2</span><div><h3>מעדיפה סתם לכתוב</h3><p>כפתור אחד שפותח מייל ריק אליי.</p><a class="btn sec" id="plain" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=sl4165399@gmail.com">כתיבת מייל לשרי</a></div></div>
     </div>
     
   </div>
@@ -662,8 +666,8 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
   }
  ],
  "texts": {
-  "heroLede": "שירים, המנונים, מחזמרים, ספוקן ותכניות שלמות. כתוב במיוחד בשבילכן, מדויק למסר ולמנגינה ומלוטש עד הסוף.",
-  "worksIntro": "מבחר מתוך עבודות שכבר עלו על הבמה. אפשר לצפות, לשמוע ולקרוא.",
+  "heroLede": "כתיבת תוכן לסמינרים, הפקות, בתי ספר ועסקים.\nחדש!!! מאגר תכנים מלוטשים ברמת על ובהפקה מושלמת – שירים/טקסטים/תסריטים/מחזות בכל נושא שתבחרי:)",
+  "worksIntro": "חומרי ליגה מלוטשים להשכרה. מבחר מתוך עבודות שכבר עלו על הבמה.",
   "note": "שימי לב - שירת נשים",
   "about1": "אני כותבת ומפיקה תוכן, עם ניסיון רב בכל סוגי הכתיבה: שירים והמנונים, מחזמרים, ספוקן, סיפורים, תסריטים ותכניות שלמות, לסמינרים, לבתי ספר ולמוסדות.",
   "about2": "מה שמייחד אותי הוא הדיוק וגם המהירות. בשיחה אחת אני קולטת את הסגנון ואת המטרה, משלבת פסוקים, ציטוטים והומור במקום הנכון, ומחזירה עבודה מלוטשת, בדרך כלל תוך 24 שעות."
@@ -686,16 +690,15 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!reduce)setInterval(()=>{k++;fit();mark();if(k===n){setTimeout(()=>{rail.style.transition='none';slot.style.transition='none';k=0;fit();void rail.offsetWidth;rail.style.transition='';slot.style.transition=''},800)}},1900)}
 
 /* services */
-const svc=[['ש','שירים והמנונים','המנון מוסדי, שיר לסיום או לכבוד אירוע. נכנס בדיוק למנגינה, עם מסר חד וחריזה שזורמת.'],
-['מ','מחזמרים והפקות','שירי מחזמר, קטעי קישור ועלילה שמחזיקה במה, מהפתיחה ועד שיר הסיום.'],
-['ס','ספוקן וקטעי קריאה','טקסטים קצביים ומרגשים לבמה, שנכתבו כדי להישמע בקול רם.'],
-['פ','פאנלים ותסריטים','תסריט צילום, מלל למסך ושאלות למנחה. תכנית שלמה, מוכנה להפקה.'],
-['ס','סיפורים ומאמרים','סיפור קצר, מאמר או קטע השראה לחוברת, לעלון או לערב מיוחד.'],
-['ר','רעיונאות והנחיית קהל','רעיון מרכזי לאירוע, ריאיונות על הבמה והנחיה שמחזיקה את האולם.']];
+const svc=[['ש','שירים והמנונים','שיר פטריוטי, המנון מקפיץ, מילים שמתנגנות הרבה אחרי שהמסך יורד... בהתאמה מושלמת למסר שהמוסד או העסק שלכם רוצה לשווק ולהעביר לעולם.'],
+['מ','מחזמרים והפקות במה','מחזמר, קטעי קישור ועלילה, מהפתיחה ועד שיר הסיום. תנו לי את הבמה שלכם. אפשר להעביר כל כך הרבה טוב דרכה.'],
+['ס','ספוקן וורד וטקסטים','אומנות השירה המדוברת, במיטבה. שנון, קולע, חד. טקסטים משובחים לכל מטרה.'],
+['פ','פאנלים ותסריטים','תסריט, מלל למסך ושאלות למנחה. את מקבלת תסריט שלם או תכנית שלמה, מוכנה להפקה.'],
+['ס','סיפורת ומאמרים','סיפורים, קטעי שיח ומאמרים שיקפיצו לך כל תוכן שאת מגישה, לרף אחר.']];
 $('#svc').innerHTML=svc.map(([i,t,p])=>`<article><h3>${t}</h3><p>${p}</p></article>`).join('');
 
 /* steps */
-const st=[['1','שולחות פרטים','טופס קצר אחד: מוסד, מנגינה, תוכן ויעד.'],['2','נכנס ללו"ז','מקבלות ממני מייל אישור שהעבודה בתור.'],['3','כותבת ומלטשת','מילה אחרי מילה, מותאם למסר ולמנגינה.'],['4','מוכן אצלך','בדרך כלל תוך 24 שעות, ותיקונים בשמחה אם צריך.']];
+const st=[['1','שולחות פרטים','טופס קצר אחד: מוסד, מנגינה, תוכן ויעד.'],['2','נכנס ללו"ז','מקבלת ממני מייל אישור שהעבודה נכנסה.'],['3','כותבת ומלטשת','מילה-מילה, מותאם למסר, למנגינה ולרוח שנושבת ביניהן...'],['4','מוכן אצלך','בהתאם לדד ליין שסיכמנו, ותיקונים? בשמחה אם צריך:)']];
 $('#steps').innerHTML=st.map(([t,h,p])=>`<div class="step"><span class="t">${t}</span><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
 
 /* tabs */
@@ -760,7 +763,7 @@ qs.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')qstep(-1);if(e.key==='A
 /* order form */
 const F=[['nm','שם הרכזת',1],['org','שם המוסד',1],['mel','מנגינה',0],['cnt','תוכן השיר',1],['goal','יעד',0],['ph','טלפון לחזרה',0]];
 const val=id=>$('#'+id).value.trim();
-const body=()=>'שלום שרי,\nאשמח להזמין כתיבה:\n\n'+F.map(([id,l])=>`${l}: ${val(id)||'-'}`).join('\n')+'\n\nיש לצרף קובץ של השיר המקורי.\n\nתודה רבה!';
+const body=()=>'שלום שרי,\nאשמח להזמין כתיבה:\n\n'+F.map(([id,l])=>`${l}: ${val(id)||'-'}`).join('\n')+'\n\nיש לצרף קובץ של השיר המקורי.\n\nנהיה בקשר. תישני רגוע...';
 const subj=()=>`הזמנת כתיבה – ${val('org')||'מוסד'}${val('nm')?' ('+val('nm')+')':''}`;
 const upd=()=>{$('#gm').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${encodeURIComponent(subj())}&body=${encodeURIComponent(body())}`};
 const check=()=>{let ok=true,first=null;F.forEach(([id,,req])=>{const w=$('#'+id).closest('.f');const bad=req&&!val(id);w.classList.toggle('bad',bad);if(bad){ok=false;first=first||$('#'+id)}});if(first)first.focus();return ok};
