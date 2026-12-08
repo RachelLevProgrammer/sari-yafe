@@ -391,11 +391,22 @@ h1 .sub{display:block;margin-top:.3em;font-size:max(.34em,19px);font-weight:700;
 .lede,#services .lede{text-wrap:balance}
 /* mobile refinements */
 @media(max-width:760px){.frame{max-width:200px}.tabs button{min-height:42px;padding:0 16px;font-size:15px}.tabs{gap:8px}#about .lede{font-size:18px}}
-/* scroll reveal */
-.rvon .rv{opacity:0;translate:0 28px}
-.rvon .rv.rv-in{animation:rvIn .85s var(--rd,0s) cubic-bezier(.2,.8,.2,1) both}
-@keyframes rvIn{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
-@media(prefers-reduced-motion:reduce){.rvon .rv{opacity:1;translate:none}.rvon .rv.rv-in{animation:none}}
+/* scroll reveal: varied, subtle */
+.rvon .rv{opacity:0}
+.rvon .rv-h{translate:0 14px}
+.rvon .rv-t{translate:0 8px}
+.rvon .rv-c{translate:0 18px;scale:.985}
+.rvon .rv-s{scale:.88}
+.rvon .rv-p{scale:.94}
+.rvon .rv.rv-in{animation:rvIn .75s var(--rd,0s) cubic-bezier(.22,.61,.36,1) both}
+.rvon .rv-s.rv-in{animation-name:rvPop;animation-duration:.6s;animation-timing-function:cubic-bezier(.34,1.4,.64,1)}
+@keyframes rvIn{to{opacity:1;translate:0 0;scale:1}}
+@keyframes rvPop{to{opacity:1;scale:1}}
+.rvon h2.rv::after{transform:scaleX(0);transform-origin:right;transition:transform .8s .35s cubic-bezier(.22,.61,.36,1)}
+.rvon h2.rv-in::after{transform:scaleX(1)}
+.rvon .hi-a.rv h2::after{transform:scaleX(0);transform-origin:right;transition:transform .8s .35s cubic-bezier(.22,.61,.36,1)}
+.rvon .hi-a.rv-in h2::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.rvon .rv{opacity:1;translate:none;scale:none}.rvon .rv.rv-in{animation:none}.rvon h2.rv::after,.rvon .hi-a.rv h2::after{transform:none;transition:none}}
 .hero .newline.w{display:block;max-width:600px;margin:0 auto 26px;font-size:clamp(17px,1.5vw,19px);line-height:1.7;color:var(--ink);text-wrap:balance}
 .newline strong{color:var(--coral);font-weight:800}
 </style>
@@ -822,12 +833,11 @@ const loadC=()=>Promise.race([fetch('content.json?'+Date.now(),{cache:'no-store'
 
 /* scroll reveal */
 const revealSetup=()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const sel='#services h2,#services>.wrap>.lede,.svc article,#how .hi-a,#how .hi-b,.step,#work h2,#work>.wrap>.lede,.wnote,.tabs,.vcard,.doc,#about .frame,#about .about>div:last-child,#love .qhead,#quotes,#order h2,.path,.closer,#f';
-  const els=[...document.querySelectorAll(sel)].filter(e=>!e.classList.contains('rv'));
+  const T={h:'#services h2,#work h2,#love h2,#order h2',t:'#services>.wrap>.lede,#work>.wrap>.lede,#love .lede,.wnote',c:'.svc article,.hi-a,.hi-b,.vcard,.doc,.path',s:'.step',p:'#about .frame',f:'.tabs,#about .about>div:last-child,#love .qhead,#quotes,#f,.how-intro .lede'};
   document.documentElement.classList.add('rvon');
-  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('rv-in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('rv-in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.1});
   const cnt=new Map();
-  els.forEach(e=>{const p=e.parentElement;const n=cnt.get(p)||0;cnt.set(p,n+1);e.classList.add('rv');e.style.setProperty('--rd',Math.min(n*.09,.45)+'s');io.observe(e)})};
+  Object.entries(T).forEach(([k,sel])=>document.querySelectorAll(sel).forEach(e=>{if(e.classList.contains('rv'))return;const p=e.parentElement;const n=cnt.get(p)||0;cnt.set(p,n+1);e.classList.add('rv','rv-'+k);e.style.setProperty('--rd',Math.min(n*.08,.32)+'s');io.observe(e)}))};
 loadC().then(renderAll).then(()=>{if(!location.hash)scrollTo(0,0);revealSetup()});
 /* admin loader */
 $('#adm').addEventListener('click',e=>{e.preventDefault();if(window.__openAdmin)return window.__openAdmin();const sc=document.createElement('script');sc.src='admin.js?v=4';document.body.appendChild(sc)});
