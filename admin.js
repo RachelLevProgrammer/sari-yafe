@@ -40,7 +40,7 @@ const F=(label,obj,key,area)=>{const el=h(area?'textarea':'input',{oninput:e=>{o
 const addFiles=(label,accept,fn,multi=true)=>{const inp=h('input',{type:'file',accept,multiple:multi,hidden:true,onchange:async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;msg('מעבדת קבצים...');for(const f of fs){try{await fn(f)}catch(x){msg('שגיאה בקובץ: '+f.name,'err');return}}msg('');draw()}});return h('div',{},inp,h('button',{class:'pri',onclick:()=>inp.click()},label))};
 const tabs={
  songs:()=>audioTab('songs','שיר'),bm:()=>audioTab('bm','שיר בת מצווה'),
- videos:()=>[...S.videos.map((x,i)=>h('div',{class:'a-row'},h('div',{class:'a-two'},F('שם הסרטון',x,'t'),F('שורת משנה (למשל: קליפ מילים · 3:13)',x,'sub')),rowBtns(S.videos,i))),
+ videos:()=>[...S.videos.map((x,i)=>h('div',{class:'a-row'},h('div',{class:'a-two'},F('שם הסרטון',x,'t'),F('שורת משנה (למשל: קליפ מילים · 3:13)',x,'sub')),F('קישור דרייב לצפייה (אופציונלי)',x,'d'),rowBtns(S.videos,i))),
   addFiles('+ הוספת סרטון','video/*,.mp4,.mov',async f=>{const {d}=await mediaDur(f,'video');const id=uid(),pb=await poster(f);const vp='m/v-'+id+'.'+ext(f);PF.set(vp,f);let pp='m/p1.jpg';if(pb){pp='m/p-'+id+'.jpg';PF.set(pp,pb)}
    S.videos.push({t:f.name.replace(/\.[^.]+$/,''),sub:'קליפ · '+fmt(d),f:vp,p:pp})},false),h('p',{class:'a-note'},'עדיף סרטון קטן (עד כ־15MB) כדי שיעלה ויטען מהר. תמונת השער נלקחת אוטומטית מהסרטון.')],
  docs:()=>[...S.docs.map((x,i)=>h('div',{class:'a-row'},h('div',{class:'a-two'},F('כותרת',x,'t'),F('קטגוריה (למשל: סיפור, שיר)',x,'cat')),F('תיאור קצר',x,'d'),x.pages?h('p',{class:'a-note'},'קובץ מצולם (PDF) – אפשר לשנות כותרת ותיאור או למחוק.'):F('הטקסט המלא (הדביקי כאן)',x,'text',true),rowBtns(S.docs,i))),
@@ -49,7 +49,7 @@ const tabs={
   h('button',{class:'pri',onclick:()=>{S.quotes.push({n:'',o:'',h:'',t:''});draw()}},'+ הוספת המלצה')],
  texts:()=>{S.texts=S.texts||{};return [['heroLede','טקסט פתיחה (מתחת לכותרת הראשית)'],['worksIntro','משפט פתיחה ל"להתרשם מקרוב"'],['note','ההערה מתחת (בלי כוכבית, היא נוספת אוטומטית)'],['about1','קצת עלי – פסקה ראשונה'],['about2','קצת עלי – פסקה שנייה']].map(([k,l])=>h('div',{class:'a-row'},F(l,S.texts,k,true)))}
 };
-function audioTab(key,word){return [...S[key].map((x,i)=>h('div',{class:'a-row'},F('שם ה'+word,x,'t'),h('div',{class:'a-note'},'אורך: '+fmt(x.s)+' · קובץ: '+x.f),rowBtns(S[key],i))),
+function audioTab(key,word){return [...S[key].map((x,i)=>h('div',{class:'a-row'},F('שם ה'+word,x,'t'),F('קישור דרייב לצפייה (אופציונלי)',x,'d'),h('div',{class:'a-note'},'אורך: '+fmt(x.s)+' · קובץ: '+x.f),rowBtns(S[key],i))),
  addFiles('+ הוספת '+word+' (אפשר כמה יחד)','audio/*,.mp3,.m4a,.mp4',async f=>{const {d}=await mediaDur(f,'audio');const p='m/s-'+uid()+'.'+ext(f);PF.set(p,f);S[key].push({t:f.name.replace(/\.[^.]+$/,''),s:Math.round(d||0),f:p})}),h('p',{class:'a-note'},'קבצי MP3 או M4A. אפשר לשנות את השם אחרי ההעלאה. סדר השירים נקבע בכפתורי הלמעלה/למטה.')]}
 const names={songs:'שירים',bm:'שירי בת מצווה',videos:'סרטונים',docs:'כתיבה לקריאה',quotes:'המלצות',texts:'טקסטים באתר'};
 function draw(){bodyEl.replaceChildren(...tabs[TAB]());tabBar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===TAB))}
