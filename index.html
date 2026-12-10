@@ -884,7 +884,7 @@ const revealSetup=()=>{if(!('IntersectionObserver' in window)||matchMedia('(pref
   Object.entries(T).forEach(([k,sel])=>document.querySelectorAll(sel).forEach(e=>{if(e.classList.contains('rv'))return;const p=e.parentElement;const n=cnt.get(p)||0;cnt.set(p,n+1);e.classList.add('rv','rv-'+k);e.style.setProperty('--rd',Math.min(n*.08,.32)+'s');io.observe(e)}))};
 loadC().then(renderAll).then(()=>{if(!location.hash)scrollTo(0,0);revealSetup()});
 /* admin loader */
-$('#adm').addEventListener('click',e=>{e.preventDefault();if(window.__openAdmin)return window.__openAdmin();const sc=document.createElement('script');sc.src='admin.js?v=5';document.body.appendChild(sc)});
+$('#adm').addEventListener('click',e=>{e.preventDefault();if(window.__openAdmin)return window.__openAdmin();const sc=document.createElement('script');sc.src='admin.js?v=6';document.body.appendChild(sc)});
 
 const qs=$('#quotes');const qstep=dir=>{const c=qs.querySelector('.q');qs.scrollBy({left:dir*(c.offsetWidth+18),behavior:reduce?'auto':'smooth'})};
 $('#qn').addEventListener('click',()=>qstep(-1));$('#qp').addEventListener('click',()=>qstep(1));

@@ -83,7 +83,7 @@ function editor(){root.replaceChildren();
   root.append(h('div',{class:'a-top'},h('h1',{},'ניהול האתר'),sv,h('button',{onclick:()=>{if(PF.size&&!confirm('יש שינויים שלא נשמרו. לצאת?'))return;root.remove();window.__admRoot=null}},'יציאה')),msgEl,tabBar,bodyEl);draw()}
 function login(){root.replaceChildren();
   const inp=h('input',{type:'password',placeholder:'קוד מנהל',autocomplete:'off'});const m=h('div',{class:'a-note'});
-  const go=async()=>{m.textContent='בודקת...';try{TOKEN=await decrypt(inp.value);}catch(e){m.textContent=e.name==='OperationError'?'הקוד שגוי':'הניהול עדיין לא הופעל באתר.';return}
+  const go=async()=>{m.textContent='בודקת...';try{TOKEN=await decrypt(inp.value.trim());}catch(e){m.textContent=e.name==='OperationError'?'הקוד שגוי':'הניהול עדיין לא הופעל באתר.';return}
    try{const r=await fetch(API+'/contents/content.json?ref='+BR,{headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;S=await r.json()}catch(e){m.textContent='לא הצלחתי לטעון את תוכן האתר. נסי שוב.';return}
    ORIG=JSON.parse(JSON.stringify(S));editor()};
   inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
