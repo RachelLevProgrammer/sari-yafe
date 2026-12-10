@@ -474,7 +474,7 @@ a.drv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;
   <h2>מאגר תוכן ברף אחר</h2>
   <p class="lede" data-k="worksIntro" style="margin-top:14px">חומרי ליגה מלוטשים להשכרה. מבחר מתוך עבודות שכבר עלו על הבמה.</p>
   <p class="wnote" data-k="note" data-pre="* ">* שימי לב - שירת נשים</p>
-  <a class="dhub" id="dhub" href="#" role="button"><span class="di"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l6 10.4-4 6.6H6l-4-6.6zM8 3l6 10.4H2M16 3l-6 10.4 4 6.6"/></svg></span><span><b>כל המאגר במקום אחד</b><span class="s">תיקיות מסודרות בדרייב · צפייה והאזנה בלבד</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a>
+  <a class="dhub" id="dhub" href="https://drive.google.com/drive/folders/12QX0dRBNAoMaNNaspP8zgxW6BqBT2_kD" target="_blank" rel="noopener"><span class="di"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l6 10.4-4 6.6H6l-4-6.6zM8 3l6 10.4H2M16 3l-6 10.4 4 6.6"/></svg></span><span><b>כל המאגר במקום אחד</b><span class="s">תיקיות מסודרות בדרייב · צפייה והאזנה בלבד</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-p="pv">וידאו ומחזמרים</button>
     <button role="tab" aria-selected="false" data-p="pa">שירים והמנונים להשכרה</button>
@@ -847,7 +847,6 @@ const openDrive=(t,u)=>{const d=driveInfo(u);if(!/^https:\/\//.test(d.open))retu
   if(!d.embed){window.open(d.open,'_blank','noopener');return}
   openV(t,`<iframe class="dframe" src="${esc(d.embed)}" allow="autoplay" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe><a class="dfall" href="${esc(d.open)}" target="_blank" rel="noopener">לא נטען? פתיחה בדרייב ${AR}</a>`)};
 document.addEventListener('click',e=>{const a=e.target.closest('a.drv');if(!a)return;e.preventDefault();e.stopPropagation();const x=C[a.dataset.k][a.dataset.i];openDrive(x.t,x.d)});
-document.addEventListener('click',e=>{const a=e.target.closest('#dhub');if(!a)return;e.preventDefault();openDrive('המאגר המלא',(C&&C.hub)||'https://drive.google.com/drive/folders/12QX0dRBNAoMaNNaspP8zgxW6BqBT2_kD')});
 const mkPlayer=(sfx,key)=>{
   const g=n=>$('#'+n+sfx),au=g('au'),bp=g('bp'),pl=g('player');let cur=-1;const list=()=>C[key];
   const draw=()=>{cur=-1;au.pause();au.removeAttribute('src');g('tracks').innerHTML=list().map((x,i)=>`<li><button data-i="${i}"><span class="n">${i+1}</span><span>${esc(x.t)}</span><span class="d">${fmt(x.s)}</span></button>${x.d?`<a class="drv" href="#" data-k="${key}" data-i="${i}" title="האזנה דרך דרייב" aria-label="האזנה דרך דרייב: ${esc(x.t)}">${DR}</a>`:''}</li>`).join('')};
