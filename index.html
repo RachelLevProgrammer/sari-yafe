@@ -877,7 +877,7 @@ const loadC=()=>Promise.race([fetch('content.json?'+Date.now(),{cache:'no-store'
 
 /* scroll reveal */
 const revealSetup=()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const T={h:'#services h2,#work h2,#love h2,#order h2',t:'#services>.wrap>.lede,#work>.wrap>.lede,#love .lede,.wnote',c:'.svc article,.hi-a,.hi-b,.vcard,.doc,.path',s:'.step',p:'#about .frame',f:'.tabs,#about .about>div:last-child,#love .qhead,#quotes,#f,.how-intro .lede'};
+  const T={h:'#services h2,#work h2,#love h2,#order h2',t:'#services>.wrap>.lede,#work>.wrap>.lede,#love .lede,.wnote',c:'.svc article,.hi-a,.hi-b,.vw,.doc,.path',s:'.step',p:'#about .frame',f:'.tabs,#about .about>div:last-child,#love .qhead,#quotes,#f,.how-intro .lede'};
   document.documentElement.classList.add('rvon');
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('rv-in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.1});
   const cnt=new Map();
