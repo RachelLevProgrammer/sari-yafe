@@ -846,10 +846,10 @@ const driveInfo=u=>{u=String(u||'').trim();let m=u.match(/\/file\/d\/([\w-]+)/)|
 const openDrive=(t,u)=>{const d=driveInfo(u);if(!/^https:\/\//.test(d.open))return;
   if(!d.embed){window.open(d.open,'_blank','noopener');return}
   openV(t,`<iframe class="dframe" src="${esc(d.embed)}" allow="autoplay" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe><a class="dfall" href="${esc(d.open)}" target="_blank" rel="noopener">לא נטען? פתיחה בדרייב ${AR}</a>`)};
-document.addEventListener('click',e=>{const a=e.target.closest('a.drv');if(!a)return;e.preventDefault();e.stopPropagation();const x=C[a.dataset.k][a.dataset.i];openDrive(x.t,x.d)});
+const dl=u=>/^https:\/\//.test(String(u||'').trim())?esc(String(u).trim()):'#';
 const mkPlayer=(sfx,key)=>{
   const g=n=>$('#'+n+sfx),au=g('au'),bp=g('bp'),pl=g('player');let cur=-1;const list=()=>C[key];
-  const draw=()=>{cur=-1;au.pause();au.removeAttribute('src');g('tracks').innerHTML=list().map((x,i)=>`<li><button data-i="${i}"><span class="n">${i+1}</span><span>${esc(x.t)}</span><span class="d">${fmt(x.s)}</span></button>${x.d?`<a class="drv" href="#" data-k="${key}" data-i="${i}" title="האזנה דרך דרייב" aria-label="האזנה דרך דרייב: ${esc(x.t)}">${DR}</a>`:''}</li>`).join('')};
+  const draw=()=>{cur=-1;au.pause();au.removeAttribute('src');g('tracks').innerHTML=list().map((x,i)=>`<li><button data-i="${i}"><span class="n">${i+1}</span><span>${esc(x.t)}</span><span class="d">${fmt(x.s)}</span></button>${x.d?`<a class="drv" href="${dl(x.d)}" target="_blank" rel="noopener" title="האזנה דרך דרייב" aria-label="האזנה דרך דרייב: ${esc(x.t)}">${DR}</a>`:''}</li>`).join('')};
   const load=i=>{cur=i;au.src=list()[i].f;g('nt').textContent=list()[i].t;g('dur').textContent=fmt(list()[i].s);g('tracks').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i))};
   const play=()=>{pauseAll(au);au.play().catch(()=>{})};
   g('tracks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===cur){au.paused?play():au.pause();return}load(i);play()});
@@ -867,7 +867,7 @@ $('#docs').addEventListener('click',e=>{const b=e.target.closest('.doc');if(!b)r
   if(x.pages){openV(x.t,`<div class="pages">${x.pages.map((p,n)=>`<img src="${esc(p)}" alt="עמוד ${n+1}" draggable="false">`).join('')}<div class="wm"></div></div>`)}
   else openV(x.t,`<div class="text">${esc(x.text||'')}<div class="wm"></div></div>`)});
 const renderAll=c=>{C=c;
-  $('#vids').innerHTML=C.videos.map((x,i)=>`<div class="vw"><button class="vcard" data-i="${i}"><img src="${esc(x.p)}" alt="" draggable="false"><span class="cap"><span>${esc(x.t)}<small>${esc(x.sub||'')}</small></span><span class="play"></span></span></button>${x.d?`<a class="drv vdrv" href="#" data-k="videos" data-i="${i}" aria-label="צפייה דרך דרייב: ${esc(x.t)}">${DR}<span>צפייה בדרייב</span></a>`:''}</div>`).join('');
+  $('#vids').innerHTML=C.videos.map((x,i)=>`<div class="vw"><button class="vcard" data-i="${i}"><img src="${esc(x.p)}" alt="" draggable="false"><span class="cap"><span>${esc(x.t)}<small>${esc(x.sub||'')}</small></span><span class="play"></span></span></button>${x.d?`<a class="drv vdrv" href="${dl(x.d)}" target="_blank" rel="noopener" aria-label="צפייה דרך דרייב: ${esc(x.t)}">${DR}<span>צפייה בדרייב</span></a>`:''}</div>`).join('');
   drawMain();drawBm();
   $('#docs').innerHTML=C.docs.map((x,i)=>`<button class="doc" data-i="${i}"><span class="c">${esc(x.cat||'')}</span><h3>${esc(x.t)}</h3><p>${esc(x.d||'')}</p><span class="open">לקריאה ${AR}</span></button>`).join('');
   $('#quotes').innerHTML=C.quotes.map((q,i)=>`<article class="q"><strong>${esc(q.h)}</strong><p>${esc(q.t)}</p><footer><span class="av" style="background:${col[i%3]}">${esc((q.n||'?')[0])}</span><span><b>${esc(q.n)}</b>${q.o?`<small>${esc(q.o)}</small>`:''}</span></footer></article>`).join('');
